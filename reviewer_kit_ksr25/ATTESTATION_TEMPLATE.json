@@ -1,0 +1,13 @@
+{
+  "schema": "cain42.external-review.v1",
+  "reviewer": {"name": "", "affiliation": "", "public_key_hex": ""},
+  "bundle": "ksr25-latent-subgoal-rsi-2026-12-02",
+  "merkle_root": "dbb7d181ab9fc9a74dabf654baee98f50a6e16b2b91d516e2d917d5357f881a5",
+  "seal": "OMEGA-000001653",
+  "scope": "record-level verification of the KSR-25 depth-3 claim at matched compute",
+  "verdict": "PASS_OR_FAIL",
+  "conditions": "",
+  "independent_of_authors": true,
+  "signed_at": "",
+  "signature_hex": ""
+}

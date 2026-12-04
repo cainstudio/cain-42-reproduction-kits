@@ -1,0 +1,29 @@
+{
+  "$schema": "https://cainstudio.online/schemas/cain42-reproduction-bundle-v1.json",
+  "bundle_id": "cain42-repro-bundle-20260923",
+  "generated_at": "2026-09-23T22:00:00Z",
+  "git_commit": "0d7ec26",
+  "reproduction_commands": [
+    {
+      "name": "1. Verify Core BFT and Omega Invariants",
+      "command": "pytest tests/test_cain42_byzantine_omega.py tests/test_cain42_bft_hardening.py tests/test_cain42_byzantine_certificates.py -q",
+      "expected_result": "100% pass across all 60+ tests"
+    },
+    {
+      "name": "2. Verify Adversarial Immunity Registry",
+      "command": "python3 scripts/cain42_bft/immunity_registry.py",
+      "expected_result": "All 28 immunity entries verified with zero missing tests"
+    },
+    {
+      "name": "3. Re-run Clean-Room Independent Verifier",
+      "command": "python3 CAIN42_PUBLIC_VERIFIER/verify_cain42.py .",
+      "expected_result": "overall_verdict: VERIFIED"
+    },
+    {
+      "name": "4. Re-measure Byzantine Verification Latencies",
+      "command": "python3 scripts/cain42_bft/bench_byzantine.py --n 500",
+      "expected_result": "Micro-benchmarks emitted for p50/p95/p99/p99.9"
+    }
+  ],
+  "deterministic_seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
